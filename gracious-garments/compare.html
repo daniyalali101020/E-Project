@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Products | Gracious Garments</title>
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-logo">Gracious Garments<span>.</span></div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+  <div class="announcement-bar"><i class="fas fa-truck"></i> Free shipping on orders above $50 · Use code
+    <strong>GRACIOUS20</strong> for 20% off<button class="close-ann"><i class="fas fa-times"></i></button>
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+      <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown"><a href="about.html"><i class="fas fa-building"></i> Our Story</a><a
+              href="about.html#values"><i class="fas fa-heart"></i> Our Values</a></div>
+        </li>
+        <li class="nav-item"><a href="brands.html" class="nav-link">Brands <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?brand=vanheusen"><i class="fas fa-tag"></i> Van
+              Heusen</a><a href="brand-products.html?brand=levis"><i class="fas fa-tag"></i> Levi's</a><a
+              href="brand-products.html?brand=nike"><i class="fas fa-tag"></i> Nike</a><a
+              href="brand-products.html?brand=adidas"><i class="fas fa-tag"></i> Adidas</a><a
+              href="brand-products.html?brand=zara"><i class="fas fa-tag"></i> Zara</a><a
+              href="brand-products.html?brand=allensolly"><i class="fas fa-tag"></i> Allen Solly</a></div>
+        </li>
+        <li class="nav-item"><a href="brand-products.html" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?cat=men"><i class="fas fa-male"></i> Men's</a><a
+              href="brand-products.html?cat=women"><i class="fas fa-female"></i> Women's</a><a
+              href="brand-products.html?cat=ethnic"><i class="fas fa-om"></i> Ethnic</a><a
+              href="brand-products.html?cat=sport"><i class="fas fa-running"></i> Sport</a></div>
+        </li>
+        <li class="nav-item"><a href="compare.html" class="nav-link active">Compare</a></li>
+        <li class="nav-item"><a href="location.html" class="nav-link">Store</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="search-toggle"><i class="fas fa-search"></i></button>
+        <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="nav-icon-btn" id="login-toggle"><i class="fas fa-user"></i></button>
+        <button class="nav-icon-btn" id="cart-toggle" style="position:relative;"><i
+            class="fas fa-bag-shopping"></i><span class="cart-badge" id="cart-badge"
+            style="display:none;"></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav"><span class="mobile-nav-close" id="mobile-nav-close"><i
+        class="fas fa-times"></i></span><a href="index.html">Home</a><a href="about.html">About</a><a
+      href="brands.html">Brands</a><a href="brand-products.html">Shop</a><a href="compare.html">Compare</a><a
+      href="location.html">Store</a><a href="contact.html">Contact</a></div>
+  <div class="search-bar-wrap" id="search-bar-wrap">
+    <div class="search-input-group"><button id="search-close"><i class="fas fa-times"></i></button><input type="text"
+        id="search-input" placeholder="Search products..."><button><i class="fas fa-search"></i></button></div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3><button id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div><a href="#"
+        class="btn btn-primary btn-full">Checkout</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box"><button class="modal-close" id="login-modal-close"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+      <div class="tabs-login"><button class="tab-btn active" data-tab="login">Sign In</button><button class="tab-btn"
+          data-tab="register">Register</button></div>
+      <div class="tab-panel active" id="tab-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div><button
+          class="btn btn-primary btn-full">Sign In</button>
+      </div>
+      <div class="tab-panel" id="tab-register">
+        <div class="form-group"><label>Full Name</label><input type="text"></div>
+        <div class="form-group"><label>Email</label><input type="email"></div>
+        <div class="form-group"><label>Password</label><input type="password"></div><button
+          class="btn btn-primary btn-full">Create Account</button>
+      </div>
+    </div>
+  </div>
+  <div class="social-sidebar"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+        class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i
+        class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Compare Products</span></div>
+        <div class="section-tag">Smart Shopping</div>
+        <h1 class="section-title">Compare and <em>Decide</em></h1>
+        <p class="section-subtitle mx-auto">Pick up to 3 products and see a side-by-side breakdown of fabric, price,
+          rating, features and more.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- How-to tip -->
+        <div
+          style="background:var(--accent-light);border:1.5px solid var(--accent);border-radius:var(--radius-lg);padding:18px 24px;display:flex;align-items:center;gap:14px;margin-bottom:32px;"
+          class="reveal">
+          <i class="fas fa-lightbulb" style="color:var(--accent-dark);font-size:1.3rem;flex-shrink:0;"></i>
+          <p style="margin:0;font-size:0.85rem;color:var(--text-muted);"><strong
+              style="color:var(--text);">Tip:</strong> Select up to 3 products from the dropdowns below. <span
+              style="color:var(--accent-dark);">Highlighted cells</span> indicate the best value for that attribute.
+            Click any product card to view full details.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="compare-controls reveal">
+          <p
+            style="font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">
+            Select Products to Compare</p>
+          <div class="compare-selects">
+            <select class="compare-select">
+              <option value="">— Choose Product 1 —</option>
+            </select>
+            <select class="compare-select">
+              <option value="">— Choose Product 2 —</option>
+            </select>
+            <select class="compare-select">
+              <option value="">— Choose Product 3 —</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm"
+              onclick="document.querySelectorAll('.compare-select').forEach((s,i)=>{s.value=i+1});document.dispatchEvent(new Event('compare-update'));">
+              <i class="fas fa-rotate-left"></i> Reset to Default
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">
+              <i class="fas fa-print"></i> Print Comparison
+            </button>
+            <a href="brand-products.html" class="btn btn-outline btn-sm">
+              <i class="fas fa-bag-shopping"></i> Browse All Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="compare-table-wrap reveal reveal-delay-2">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th style="width:160px;">Attribute</th>
+                <th>Product 1</th>
+                <th>Product 2</th>
+                <th>Product 3</th>
+              </tr>
+            </thead>
+            <tbody id="compare-rows">
+              <tr>
+                <td colspan="4" style="text-align:center;padding:40px;color:var(--text-muted);">Loading comparison...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Add to Cart from Comparison -->
+        <div
+          style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-top:32px;text-align:center;"
+          class="reveal">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:8px;">Made Your Decision?</h4>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Add your favourite to the bag or keep
+            browsing our full collection.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="brand-products.html" class="btn btn-primary"><i class="fas fa-bag-shopping"></i> Shop Now</a>
+            <a href="product-detail.html" class="btn btn-outline">View Product Detail</a>
+          </div>
+        </div>
+
+        <div style="margin-top:60px;" class="reveal">
+          <div class="text-center mb-4">
+            <div class="section-tag" style="justify-content:center;">How It Works</div>
+            <h2 class="section-title">Make <em>Smarter</em> Choices</h2>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-hand-pointer"></i></div>
+              <h4>1. Select Products</h4>
+              <p>Choose up to 3 items from our catalog using the dropdowns above.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-table-columns"></i></div>
+              <h4>2. See Side-by-Side</h4>
+              <p>Instantly view price, fabric, sizes, rating, and special features compared.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+              <h4>3. Spot the Winner</h4>
+              <p>Gold highlights mark the best value in each row — making the choice obvious.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-bag-shopping"></i></div>
+              <h4>4. Add to Bag</h4>
+              <p>Once decided, add your favourite directly to cart with one click.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+          <p>Premium fashion for the modern individual.</p>
+          <div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+                class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="brand-products.html?cat=men">Men's</a></li>
+            <li><a href="brand-products.html?cat=women">Women's</a></li>
+            <li><a href="brand-products.html?cat=ethnic">Ethnic</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <ul>
+            <li><a href="brand-products.html?brand=vanheusen">Van Heusen</a></li>
+            <li><a href="brand-products.html?brand=nike">Nike</a></li>
+            <li><a href="brand-products.html?brand=zara">Zara</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Store</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2025 Gracious Garments.</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <button id="chat-toggle"><i class="fas fa-comment-dots"></i></button>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/compare.js"></script>
+  <script>fetch('chatbot.html').then(r => r.text()).then(html => { const t = document.createElement('div'); t.innerHTML = html; t.querySelectorAll('script').forEach(s => { const ns = document.createElement('script'); if (s.src) ns.src = s.src; else ns.textContent = s.textContent; document.body.appendChild(ns); }); });</script>
+</body>
+
+</html>

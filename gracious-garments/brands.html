@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Brands | Gracious Garments</title>
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-logo">Gracious Garments<span>.</span></div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+  <div class="announcement-bar"><i class="fas fa-truck"></i> Free shipping on orders above $50 · Use code
+    <strong>GRACIOUS20</strong> for 20% off<button class="close-ann"><i class="fas fa-times"></i></button></div>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+      <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown"><a href="about.html"><i class="fas fa-building"></i> Our Story</a><a
+              href="about.html#values"><i class="fas fa-heart"></i> Our Values</a></div>
+        </li>
+        <li class="nav-item"><a href="brands.html" class="nav-link active">Brands <i
+              class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?brand=vanheusen"><i class="fas fa-tag"></i> Van
+              Heusen</a><a href="brand-products.html?brand=levis"><i class="fas fa-tag"></i> Levi's</a><a
+              href="brand-products.html?brand=nike"><i class="fas fa-tag"></i> Nike</a><a
+              href="brand-products.html?brand=adidas"><i class="fas fa-tag"></i> Adidas</a><a
+              href="brand-products.html?brand=zara"><i class="fas fa-tag"></i> Zara</a><a
+              href="brand-products.html?brand=allensolly"><i class="fas fa-tag"></i> Allen Solly</a><a
+              href="brands.html"><i class="fas fa-grid-2"></i> All Brands</a></div>
+        </li>
+        <li class="nav-item"><a href="brand-products.html" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?cat=men"><i class="fas fa-male"></i> Men's</a><a
+              href="brand-products.html?cat=women"><i class="fas fa-female"></i> Women's</a><a
+              href="brand-products.html?cat=ethnic"><i class="fas fa-om"></i> Ethnic</a><a
+              href="brand-products.html?cat=sport"><i class="fas fa-running"></i> Sport</a></div>
+        </li>
+        <li class="nav-item"><a href="compare.html" class="nav-link">Compare</a></li>
+        <li class="nav-item"><a href="location.html" class="nav-link">Store</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="search-toggle"><i class="fas fa-search"></i></button>
+        <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="nav-icon-btn" id="login-toggle"><i class="fas fa-user"></i></button>
+        <button class="nav-icon-btn" id="cart-toggle" style="position:relative;"><i
+            class="fas fa-bag-shopping"></i><span class="cart-badge" id="cart-badge"
+            style="display:none;">0</span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav"><span class="mobile-nav-close" id="mobile-nav-close"><i
+        class="fas fa-times"></i></span><a href="index.html">Home</a><a href="about.html">About</a><a
+      href="brands.html">Brands</a><a href="brand-products.html">Shop</a><a href="compare.html">Compare</a><a
+      href="location.html">Store</a><a href="contact.html">Contact</a></div>
+  <div class="search-bar-wrap" id="search-bar-wrap">
+    <div class="search-input-group"><button id="search-close"><i class="fas fa-times"></i></button><input type="text"
+        id="search-input" placeholder="Search brands, styles..."><button><i class="fas fa-search"></i></button></div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3><button id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div><a href="#"
+        class="btn btn-primary btn-full">Checkout</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box"><button class="modal-close" id="login-modal-close"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+      <div class="tabs-login"><button class="tab-btn active" data-tab="login">Sign In</button><button class="tab-btn"
+          data-tab="register">Register</button></div>
+      <div class="tab-panel active" id="tab-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div><button
+          class="btn btn-primary btn-full">Sign In</button>
+      </div>
+      <div class="tab-panel" id="tab-register">
+        <div class="form-group"><label>Full Name</label><input type="text"></div>
+        <div class="form-group"><label>Email</label><input type="email"></div>
+        <div class="form-group"><label>Password</label><input type="password"></div><button
+          class="btn btn-primary btn-full">Create Account</button>
+      </div>
+    </div>
+  </div>
+  <div class="social-sidebar"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+        class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i
+        class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Brands</span></div>
+        <div class="section-tag">Our Partners</div>
+        <h1 class="section-title">World-Class <em>Brands</em></h1>
+        <p class="section-subtitle mx-auto">Handpicked partnerships with the fashion industry's most trusted and iconic
+          labels.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brands-grid">
+          <!-- Van Heusen -->
+          <a href="brand-products.html?brand=vanheusen" class="brand-card reveal">
+            <div class="brand-logo-wrap"><img src="images/Van Heusen.png" alt=""></div>
+            <h3>Van Heusen</h3>
+            <p>America's No.1 dress shirt brand. Premium formals and smart-casual wear since 1881.</p>
+            <span class="brand-count">30+ Products</span>
+          </a>
+          <!-- Levi's -->
+          <a href="brand-products.html?brand=levi's" class="brand-card reveal reveal-delay-1">
+            <div class="brand-logo-wrap"><img src="images/levi.png" alt=""></div>
+            <h3>Levi's</h3>
+            <p>The original denim brand. Iconic jeans, jackets and casual wear from San Francisco since 1853.</p>
+            <span class="brand-count">25+ Products</span>
+          </a>
+          <!-- Nike -->
+          <a href="brand-products.html?brand=nike" class="brand-card reveal reveal-delay-2">
+            <div class="brand-logo-wrap"><img src="images/Nike.png" alt=""></div>
+            <h3>Nike</h3>
+            <p>Just Do It. World's leading athletic and sportswear brand — performance meets street style.</p>
+            <span class="brand-count">40+ Products</span>
+          </a>
+          <!-- Adidas -->
+          <a href="brand-products.html?brand=adidas" class="brand-card reveal reveal-delay-3">
+            <div class="brand-logo-wrap"><img src="images/adidas.png" alt=""></div>
+            <h3>Adidas</h3>
+            <p>Three stripes, endless style. From professional sportswear to streetwear culture.</p>
+            <span class="brand-count">35+ Products</span>
+          </a>
+          <!-- Zara -->
+          <a href="brand-products.html?brand=zara" class="brand-card reveal">
+            <div class="brand-logo-wrap"><img src="images/zara.png" alt=""></div>
+            <h3>Zara</h3>
+            <p>European fast fashion at its finest. Trend-forward designs refreshed every two weeks.</p>
+            <span class="brand-count">50+ Products</span>
+          </a>
+          <!-- Allen Solly -->
+          <a href="brand-products.html?brand=allensolly" class="brand-card reveal reveal-delay-1">
+            <div class="brand-logo-wrap"><img src="images/allen solley.png" alt=""></div>
+            <h3>Allen Solly</h3>
+            <p>Smart casuals that redefine the Indian office look. Formal, playful, and sophisticated.</p>
+            <span class="brand-count">22+ Products</span>
+          </a>
+          <!-- GG Exclusive -->
+          <a href="brand-products.html?brand=gg" class="brand-card reveal reveal-delay-2"
+            style="border-color:var(--accent);background:var(--accent-light);">
+            <div class="brand-logo-wrap" ><img src="images/cursor.png" alt=""></i></div>
+            <h3>GG Exclusive</h3>
+            <p>Our own label — handcrafted ethnic wear, artisan embroidery, and limited-edition collections.</p>
+            <span class="brand-count">60+ Products</span>
+          </a>
+        </div>
+
+        <!-- Why Our Brands -->
+        <div
+          style="background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--border);padding:40px;margin-top:60px;"
+          class="reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <div class="section-tag">Brand Promise</div>
+              <h2 class="section-title">Why We <em>Choose</em> These Brands</h2>
+              <p style="color:var(--text-muted);line-height:1.8;margin-bottom:0;">Every brand at Gracious Garments is
+                selected based on quality, authenticity, sustainability practices, and customer satisfaction. We refuse
+                to compromise — if a brand doesn't meet our standards, it doesn't make the shelf.</p>
+            </div>
+            <div class="col-lg-6">
+              <div class="features-grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:0;">
+                <div class="feature-card" style="padding:20px;">
+                  <div class="feature-icon" style="margin-bottom:12px;"><i class="fas fa-certificate"></i></div>
+                  <h4 style="font-size:0.9rem;">Certified Authentic</h4>
+                  <p style="font-size:0.78rem;">Direct from brand warehouses</p>
+                </div>
+                <div class="feature-card" style="padding:20px;">
+                  <div class="feature-icon" style="margin-bottom:12px;"><i class="fas fa-leaf"></i></div>
+                  <h4 style="font-size:0.9rem;">Eco-Conscious</h4>
+                  <p style="font-size:0.78rem;">Sustainable practices preferred</p>
+                </div>
+                <div class="feature-card" style="padding:20px;">
+                  <div class="feature-icon" style="margin-bottom:12px;"><i class="fas fa-star"></i></div>
+                  <h4 style="font-size:0.9rem;">Top Rated</h4>
+                  <p style="font-size:0.78rem;">Min 4.2★ customer rating</p>
+                </div>
+                <div class="feature-card" style="padding:20px;">
+                  <div class="feature-icon" style="margin-bottom:12px;"><i class="fas fa-globe"></i></div>
+                  <h4 style="font-size:0.9rem;">Global Heritage</h4>
+                  <p style="font-size:0.78rem;">International recognition</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+          <p>Premium fashion for the modern individual.</p>
+          <div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+                class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i
+                class="fab fa-facebook-f"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="brand-products.html?cat=men">Men's</a></li>
+            <li><a href="brand-products.html?cat=women">Women's</a></li>
+            <li><a href="brand-products.html?cat=ethnic">Ethnic</a></li>
+            <li><a href="compare.html">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <ul>
+            <li><a href="brand-products.html?brand=vanheusen">Van Heusen</a></li>
+            <li><a href="brand-products.html?brand=levis">Levi's</a></li>
+            <li><a href="brand-products.html?brand=nike">Nike</a></li>
+            <li><a href="brand-products.html?brand=zara">Zara</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Store</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2025 Gracious Garments.</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <button id="chat-toggle"><i class="fas fa-comment-dots"></i></button>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+   <!-- Chat Bot -->
+<iframe id="chatbot-iframe" src="chatbot.html" style="position:fixed; bottom:90px; right:24px; width:360px; max-width:calc(100vw - 32px); height:520px; border:none; border-radius:20px; z-index:9999; display:none; box-shadow:0 24px 60px rgba(0,0,0,0.18);"></iframe>
+<script>
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatIframe = document.getElementById('chatbot-iframe');
+  
+  if (chatToggle && chatIframe) {
+    chatToggle.addEventListener('click', function() {
+      if (chatIframe.style.display === 'none' || chatIframe.style.display === '') {
+        chatIframe.style.display = 'block';
+      } else {
+        chatIframe.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+
+</html>

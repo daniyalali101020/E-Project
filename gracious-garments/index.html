@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Gracious Garments — Premium fashion for men and women. Western, Asian & International collections.">
+  <title>Gracious Garments | Premium Fashion</title>
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!---- PRELOADER  ---->
+  <div id="preloader">
+    <div class="preloader-logo">Gracious Garments<span>.</span></div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!---- DISCOUNT POPUP ---->
+  <div class="discount-popup-overlay" id="discount-popup">
+    <div class="discount-popup">
+      <div class="discount-popup-img"></div>
+      <div class="discount-popup-content">
+        <button class="modal-close" id="discount-close"><i class="fas fa-times"></i></button>
+        <span class="discount-tag">Welcome Offer</span>
+        <h2>Get 20% Off Your First Order</h2>
+        <p>Subscribe and unlock exclusive access to new arrivals, seasonal lookbooks, and member-only deals.</p>
+        <div class="discount-code-box" id="discount-code" title="Click to copy">GRACIOUS20</div>
+        <button class="btn btn-primary btn-full mb-3" onclick="document.getElementById('discount-close').click()">Shop
+          Now</button>
+        <p class="no-thanks" id="no-thanks">No thanks, I'll pay full price.</p>
+      </div>
+    </div>
+  </div>
+
+  <!---- ANNOUNCEMENT BAR ---->
+  <div class="announcement-bar">
+    <i class="fas fa-truck"></i>
+    Free shipping on orders above $50 · Use code <strong>GRACIOUS20</strong> for 20% off
+    <button class="close-ann" aria-label="Close"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!---- NAVBAR ---->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <!---- Logo ---->
+      <a href="index.html" class="nav-logo">Gracious Garments<span>.</span></a>
+
+      <!---- Mobile Hamburger ---->
+      <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!---- Desktop Menu ---->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="index.html" class="nav-link active">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown">
+            <a href="about.html"><i class="fas fa-building"></i> Our Story</a>
+            <a href="about.html#values"><i class="fas fa-heart"></i> Our Values</a>
+            <a href="about.html#team"><i class="fas fa-users"></i> Our Team</a>
+            <a href="about.html#sustainability"><i class="fas fa-leaf"></i> Sustainability</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="brands.html" class="nav-link">Brands <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide">
+            <a href="brand-products.html?brand=vanheusen"><i class="fas fa-tag"></i> Van Heusen</a>
+            <a href="brand-products.html?brand=levis"><i class="fas fa-tag"></i> Levi's</a>
+            <a href="brand-products.html?brand=nike"><i class="fas fa-tag"></i> Nike</a>
+            <a href="brand-products.html?brand=adidas"><i class="fas fa-tag"></i> Adidas</a>
+            <a href="brand-products.html?brand=zara"><i class="fas fa-tag"></i> Zara</a>
+            <a href="brand-products.html?brand=allensolly"><i class="fas fa-tag"></i> Allen Solly</a>
+            <a href="brands.html"><i class="fas fa-grid-2"></i> All Brands</a>
+            <a href="brand-products.html?brand=gg"><i class="fas fa-star"></i> GG Exclusive</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="brand-products.html" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide">
+            <a href="brand-products.html?cat=men"><i class="fas fa-male"></i> Men's Collection</a>
+            <a href="brand-products.html?cat=women"><i class="fas fa-female"></i> Women's Collection</a>
+            <a href="brand-products.html?cat=ethnic"><i class="fas fa-moon"></i> Ethnic Wear</a>
+            <a href="brand-products.html?cat=western"><i class="fas fa-globe"></i> Western Wear</a>
+            <a href="brand-products.html?cat=sport"><i class="fas fa-running"></i> Sportswear</a>
+            <a href="brand-products.html?cat=new"><i class="fas fa-fire"></i> New Arrivals</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="compare.html" class="nav-link">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a href="location.html" class="nav-link">Store <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown">
+            <a href="location.html"><i class="fas fa-map-marker-alt"></i> Find Us</a>
+            <a href="location.html#hours"><i class="fas fa-clock"></i> Opening Hours</a>
+            <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+          </div>
+        </li>
+      </ul>
+
+      <!---- Nav Right ---->
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="search-toggle" title="Search"><i class="fas fa-search"></i></button>
+        <button class="nav-icon-btn" id="theme-toggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button class="nav-icon-btn" id="login-toggle" title="Account"><i class="fas fa-user"></i></button>
+        <button class="nav-icon-btn" id="cart-toggle" title="Cart" style="position:relative;">
+          <i class="fas fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <span class="mobile-nav-close" id="mobile-nav-close"><i class="fas fa-times"></i></span>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="brands.html">Brands</a>
+    <a href="brand-products.html">Shop</a>
+    <a href="compare.html">Compare</a>
+    <a href="location.html">Store Location</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-bar-wrap" id="search-bar-wrap">
+    <div class="search-input-group">
+      <button id="search-close"><i class="fas fa-times"></i></button>
+      <input type="text" id="search-input" placeholder="Search dresses, shirts, brands...">
+      <button><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Mini Cart -->
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3>
+      <button id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-val">$0.00</span>
+      </div>
+      <a href="#" class="btn btn-primary btn-full"
+        onclick="window.showToast('<i class=\'fas fa-check\'></i> Checkout coming soon!')">Checkout</a>
+      <button class="btn btn-outline btn-full mt-8" onclick="document.getElementById('cart-close').click()">Continue
+        Shopping</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="login-modal-close"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your wishlist, orders & exclusive deals</p>
+      <div class="tabs-login">
+        <button class="tab-btn active" data-tab="login">Sign In</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+      <div class="tab-panel active" id="tab-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn btn-primary btn-full"
+          onclick="window.showToast('<i class=\'fas fa-check\'></i> Logged in successfully!')">Sign In</button>
+        <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:14px;">Forgot password? <a
+            href="#" style="color:var(--accent)">Reset here</a></p>
+      </div>
+      <div class="tab-panel" id="tab-register">
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password">
+        </div>
+        <button class="btn btn-primary btn-full"
+          onclick="window.showToast('<i class=\'fas fa-check\'></i> Account created! Welcome to GG!')">Create
+          Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!---- SOCIAL SIDEBAR ---->
+  <div class="social-sidebar">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="Pinterest" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+    <a href="#" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-ctas">
+          <a href="brand-products.html" class="btn btn-accent">Explore Collection <i class="fas fa-arrow-right"></i></a>
+          <a href="about.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Our
+            Story</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><i class="fas fa-chevron-down"></i><span>Scroll</span></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item">New Arrivals Just Dropped</div>
+      <div class="ticker-item">Free Shipping Above $50</div>
+      <div class="ticker-item">Men's Collection</div>
+      <div class="ticker-item">Women's Collection</div>
+      <div class="ticker-item">Ethnic Wear</div>
+      <div class="ticker-item">Western Fashion</div>
+      <div class="ticker-item">Use Code GRACIOUS20</div>
+      <div class="ticker-item">Van Heusen · Zara · Levi's</div>
+      <div class="ticker-item">New Arrivals Just Dropped</div>
+      <div class="ticker-item">Free Shipping Above $50</div>
+      <div class="ticker-item">Men's Collection</div>
+      <div class="ticker-item">Women's Collection</div>
+      <div class="ticker-item">Ethnic Wear</div>
+      <div class="ticker-item">Western Fashion</div>
+      <div class="ticker-item">Use Code GRACIOUS20</div>
+      <div class="ticker-item">Van Heusen · Zara · Levi's</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="row align-items-end mb-2">
+        <div class="col-md-8">
+          <div class="section-tag reveal">Shop by Style</div>
+          <h2 class="section-title reveal reveal-delay-1">Explore Our <em>Collections</em></h2>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="brand-products.html" class="btn btn-outline reveal reveal-delay-2">View All <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <a href="brand-products.html?cat=men" class="cat-card reveal reveal-delay-1">
+          <img src="images/category-1.png" alt="Men's Fashion" loading="lazy">
+          <div class="cat-card-overlay">
+            <div class="cat-card-title">Men's Wear</div>
+            <div class="cat-card-count">Shirts · Jeans · Formal</div>
+          </div>
+        </a>
+        <a href="brand-products.html?cat=women" class="cat-card reveal reveal-delay-2">
+          <img src="images/category-2.png" alt="Women's Fashion" loading="lazy">
+          <div class="cat-card-overlay">
+            <div class="cat-card-title">Women's Wear</div>
+            <div class="cat-card-count">Dresses · Tops · Skirts</div>
+          </div>
+        </a>
+        <a href="brand-products.html?cat=ethnic" class="cat-card reveal reveal-delay-3">
+          <img src="images/catogery-3.png" alt="Ethnic Wear" loading="lazy">
+          <div class="cat-card-overlay">
+            <div class="cat-card-title">Ethnic Wear</div>
+            <div class="cat-card-count">Kurtis · Sarees · Suits</div>
+          </div>
+        </a>
+        <a href="brand-products.html?cat=sport" class="cat-card reveal reveal-delay-4">
+          <img src="images/category-4.png" alt="Sportswear" loading="lazy">
+          <div class="cat-card-overlay">
+            <div class="cat-card-title">Sportswear</div>
+            <div class="cat-card-count">Nike · Adidas · Active</div>
+          </div>
+        </a>
+        <a href="brand-products.html?cat=western" class="cat-card reveal reveal-delay-1" style="grid-column: span 1;">
+          <img src="images/category-5.png" alt="Western Fashion" loading="lazy">
+          <div class="cat-card-overlay">
+            <div class="cat-card-title">Western Fashion</div>
+            <div class="cat-card-count">International Styles</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-tag reveal" style="justify-content:center;">Featured</div>
+        <h2 class="section-title reveal reveal-delay-1">Trending <em>Right Now</em></h2>
+      </div>
+      <!-- Filter Pills -->
+      <div class="filter-bar justify-content-center">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="men">Men</button>
+        <button class="filter-pill" data-filter="women">Women</button>
+        <button class="filter-pill" data-filter="ethnic">Ethnic</button>
+        <button class="filter-pill" data-filter="sport">Sport</button>
+      </div>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card reveal" data-category="men">
+          <div class="product-img">
+            <img src="images/Van Heusen Formal Shirt.png" alt="Van Heusen Formal Shirt" loading="lazy">
+            <div class="product-badges"><span class="badge badge-hot">Hot</span></div>
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Classic Formal Shirt','40','Van Heusen','images/Van Heusen Formal Shirt.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Van Heusen</div>
+            <div class="product-name">Classic Formal Shirt</div>
+            <div class="product-price">
+              <span class="price-current">$40</span>
+              <span class="price-original">$55</span>
+              <span class="price-discount">-27%</span>
+            </div>
+            <div class="product-rating">
+              <span class="stars">★★★★½</span>
+              <span class="rating-count">(128)</span>
+            </div>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card reveal reveal-delay-1" data-category="women">
+          <div class="product-img">
+            <img src="images/Floral Summer Dress.png" alt="Floral Summer Dress" loading="lazy">
+            <div class="product-badges"><span class="badge badge-new">New</span></div>
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Floral Summer Dress','55','Zara','images/Floral Summer Dress.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Zara</div>
+            <div class="product-name">Floral Summer Dress</div>
+            <div class="product-price"><span class="price-current">$55</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(89)</span></div>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card reveal reveal-delay-2" data-category="men">
+          <div class="product-img">
+            <img src="images/Levis Slim Fit Jeans.png" alt="Levi's Slim Fit Jeans" loading="lazy">
+            <div class="product-badges"><span class="badge badge-sale">Sale</span></div>
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Slim Fit Jeans 511','65','Levi\'s','images/Levis Slim Fit Jeans.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Levi's</div>
+            <div class="product-name">Slim Fit Jeans 511</div>
+            <div class="product-price">
+              <span class="price-current">$65</span>
+              <span class="price-original">$85</span>
+              <span class="price-discount">-24%</span>
+            </div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span></div>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card reveal reveal-delay-3" data-category="ethnic">
+          <div class="product-img">
+            <img src="images/Embroidered Kurti.png" alt="Embroidered Kurti" loading="lazy">
+            <div class="product-badges"><span class="badge badge-hot">Bestseller</span></div>
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Embroidered Cotton Kurti','35','GG Exclusive','images/Embroidered Kurti.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">GG Exclusive</div>
+            <div class="product-name">Embroidered Cotton Kurti</div>
+            <div class="product-price"><span class="price-current">$35</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(254)</span></div>
+          </div>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card reveal reveal-delay-1" data-category="sport">
+          <div class="product-img">
+            <img src="images/Nike Air Running Shoes.png" alt="Nike Air Running Shoes" loading="lazy">
+            <div class="product-badges"><span class="badge badge-new">New</span></div>
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Air Max Running Shoes','90','Nike','images/Nike Air Running Shoes.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Nike</div>
+            <div class="product-name">Air Max Running Shoes</div>
+            <div class="product-price"><span class="price-current">$90</span><span
+                class="price-original">$120</span><span class="price-discount">-25%</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(478)</span></div>
+          </div>
+        </div>
+        <!-- Product 6 -->
+        <div class="product-card reveal reveal-delay-2" data-category="men">
+          <div class="product-img">
+            <img src="images/Addidas Classic T-Shirt.png" alt="Adidas Classic T-Shirt" loading="lazy">
+            <div class="product-actions">
+              <button class="product-action-btn btn-cart-quick"
+                onclick="addToCart('Classic Trefoil T-Shirt','35','Adidas','images/Addidas Classic T-Shirt.png')"><i
+                  class="fas fa-bag-shopping"></i> Add to Bag</button>
+              <button class="product-action-btn btn-wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Adidas</div>
+            <div class="product-name">Classic Trefoil T-Shirt</div>
+            <div class="product-price"><span class="price-current">$35</span></div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(195)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="brand-products.html" class="btn btn-primary">View All Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS STRIP -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="text-center section-tag reveal" style="justify-content:center;margin-bottom:8px;">Our Brands</div>
+      <h2 class="section-title text-center reveal reveal-delay-1" style="margin-bottom:0;">Trusted <em>Labels</em></h2>
+      <div class="brands-strip mt-4">
+        <a href="brand-products.html?brand=vanheusen" class="brand-chip reveal"><i class="fas fa-award"></i>Van
+          Heusen</a>
+        <a href="brand-products.html?brand=levis" class="brand-chip reveal reveal-delay-1"><i
+            class="fas fa-award"></i>Levi's</a>
+        <a href="brand-products.html?brand=nike" class="brand-chip reveal reveal-delay-2"><i
+            class="fas fa-award"></i>Nike</a>
+        <a href="brand-products.html?brand=adidas" class="brand-chip reveal reveal-delay-3"><i
+            class="fas fa-award"></i>Adidas</a>
+        <a href="brand-products.html?brand=zara" class="brand-chip reveal reveal-delay-1"><i
+            class="fas fa-award"></i>Zara</a>
+        <a href="brand-products.html?brand=allensolly" class="brand-chip reveal reveal-delay-2"><i
+            class="fas fa-award"></i>Allen Solly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US / USPs -->
+  <section class="section" style="background:var(--bg-alt)">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-tag reveal" style="justify-content:center;">Why Gracious Garments</div>
+        <h2 class="section-title reveal reveal-delay-1">Fashion <em>with Purpose</em></h2>
+      </div>
+      <div class="features-grid mt-4">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+          <h4>100% Authentic</h4>
+          <p>Every garment is sourced directly from brand partners — guaranteed original, no replicas.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+          <h4>Fast Delivery</h4>
+          <p>Same-day dispatch on orders placed before 2 PM. Free shipping on orders above $50.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon"><i class="fas fa-rotate-left"></i></div>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free return policy. No questions asked, no hidden fees.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon"><i class="fas fa-tag"></i></div>
+          <h4>Style Curation</h4>
+          <p>AI-powered recommendations matched to your body type, style preference, and budget.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-tag reveal" style="justify-content:center;">Reviews</div>
+        <h2 class="section-title reveal reveal-delay-1">What Our <em>Customers</em> Say</h2>
+      </div>
+      <div class="testimonials-grid mt-4">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Van Heusen formal shirt I ordered was absolutely stunning quality. It fits
+            perfectly and the packaging was beautiful. Will definitely be ordering again!"</p>
+          <div class="testimonial-author">
+            <img src="images/user1.jpg" alt="Sarah K." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Luke k.</div>
+              <div class="testimonial-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Finally found a place that has both ethnic and western wear! The embroidered
+            kurti I got is exactly what I needed for my sister's wedding."</p>
+          <div class="testimonial-author">
+            <img src="images/user2.jpg" alt="JP" class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">JP</div>
+              <div class="testimonial-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The product comparison feature is genius! Helped me pick between three shirts and
+            saved me so much time. The Nike shoes arrived in 2 days!"</p>
+          <div class="testimonial-author">
+            <img src="images/user3.jpg" alt="Alex P." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Alex P.</div>
+              <div class="testimonial-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="section-tag reveal" style="justify-content:center;color:var(--accent);">Stay in the Loop</div>
+      <h2 class="reveal reveal-delay-1">Get First Access to<br><em>New Arrivals</em></h2>
+      <p class="reveal reveal-delay-2">Join 12,000+ fashion lovers. No spam, only style.</p>
+      <form class="newsletter-form reveal reveal-delay-3" id="newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-accent">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!---- FOOTER --->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+          <p>Premium fashion for the modern individual. Curating the finest garments across Western, Asian &
+            International styles.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="brand-products.html?cat=men">Men's Collection</a></li>
+            <li><a href="brand-products.html?cat=women">Women's Collection</a></li>
+            <li><a href="brand-products.html?cat=ethnic">Ethnic Wear</a></li>
+            <li><a href="brand-products.html?cat=western">Western Wear</a></li>
+            <li><a href="brand-products.html?cat=new">New Arrivals</a></li>
+            <li><a href="compare.html">Product Comparison</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <ul>
+            <li><a href="brand-products.html?brand=vanheusen">Van Heusen</a></li>
+            <li><a href="brand-products.html?brand=levis">Levi's</a></li>
+            <li><a href="brand-products.html?brand=nike">Nike</a></li>
+            <li><a href="brand-products.html?brand=adidas">Adidas</a></li>
+            <li><a href="brand-products.html?brand=zara">Zara</a></li>
+            <li><a href="brand-products.html?brand=allensolly">Allen Solly</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="location.html">Find Our Store</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Gracious Garments. All rights reserved.</span>
+        <span>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for fashion lovers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Chat Toggle Button -->
+  <button id="chat-toggle" title="Chat with Gia">
+    <i class="fas fa-comment-dots"></i>
+    <span class="chat-notif"></span>
+  </button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Chat Bot -->
+<iframe id="chatbot-iframe" src="chatbot.html" style="position:fixed; bottom:90px; right:24px; width:360px; max-width:calc(100vw - 32px); height:520px; border:none; border-radius:20px; z-index:9999; display:none; box-shadow:0 24px 60px rgba(0,0,0,0.18);"></iframe>
+<script>
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatIframe = document.getElementById('chatbot-iframe');
+  
+  if (chatToggle && chatIframe) {
+    chatToggle.addEventListener('click', function() {
+      if (chatIframe.style.display === 'none' || chatIframe.style.display === '') {
+        chatIframe.style.display = 'block';
+      } else {
+        chatIframe.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Van Heusen Classic Formal Shirt | Gracious Garments</title>
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-logo">Gracious Garments<span>.</span></div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+  <div class="announcement-bar"><i class="fas fa-truck"></i> Free shipping on orders above $50 · Use code
+    <strong>GRACIOUS20</strong> for 20% off<button class="close-ann"><i class="fas fa-times"></i></button>
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+      <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown"><a href="about.html"><i class="fas fa-building"></i> Our Story</a></div>
+        </li>
+        <li class="nav-item"><a href="brands.html" class="nav-link">Brands <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?brand=vanheusen"><i class="fas fa-tag"></i> Van
+              Heusen</a><a href="brand-products.html?brand=levis"><i class="fas fa-tag"></i> Levi's</a><a
+              href="brand-products.html?brand=nike"><i class="fas fa-tag"></i> Nike</a><a
+              href="brand-products.html?brand=adidas"><i class="fas fa-tag"></i> Adidas</a><a
+              href="brand-products.html?brand=zara"><i class="fas fa-tag"></i> Zara</a></div>
+        </li>
+        <li class="nav-item"><a href="brand-products.html" class="nav-link active">Shop <i
+              class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?cat=men"><i class="fas fa-male"></i> Men's</a><a
+              href="brand-products.html?cat=women"><i class="fas fa-female"></i> Women's</a><a
+              href="brand-products.html?cat=ethnic"><i class="fas fa-om"></i> Ethnic</a><a
+              href="brand-products.html?cat=sport"><i class="fas fa-running"></i> Sport</a></div>
+        </li>
+        <li class="nav-item"><a href="compare.html" class="nav-link">Compare</a></li>
+        <li class="nav-item"><a href="location.html" class="nav-link">Store</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="search-toggle"><i class="fas fa-search"></i></button>
+        <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="nav-icon-btn" id="login-toggle"><i class="fas fa-user"></i></button>
+        <button class="nav-icon-btn" id="cart-toggle" style="position:relative;"><i
+            class="fas fa-bag-shopping"></i><span class="cart-badge" id="cart-badge"
+            style="display:none;"></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav"><span class="mobile-nav-close" id="mobile-nav-close"><i
+        class="fas fa-times"></i></span><a href="index.html">Home</a><a href="about.html">About</a><a
+      href="brands.html">Brands</a><a href="brand-products.html">Shop</a><a href="compare.html">Compare</a><a
+      href="location.html">Store</a><a href="contact.html">Contact</a></div>
+  <div class="search-bar-wrap" id="search-bar-wrap">
+    <div class="search-input-group"><button id="search-close"><i class="fas fa-times"></i></button><input type="text"
+        id="search-input" placeholder="Search..."><button><i class="fas fa-search"></i></button></div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3><button id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div><a href="#"
+        class="btn btn-primary btn-full">Checkout</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box"><button class="modal-close" id="login-modal-close"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+      <div class="tabs-login"><button class="tab-btn active" data-tab="login">Sign In</button><button class="tab-btn"
+          data-tab="register">Register</button></div>
+      <div class="tab-panel active" id="tab-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div><button
+          class="btn btn-primary btn-full">Sign In</button>
+      </div>
+      <div class="tab-panel" id="tab-register">
+        <div class="form-group"><label>Full Name</label><input type="text"></div>
+        <div class="form-group"><label>Email</label><input type="email"></div>
+        <div class="form-group"><label>Password</label><input type="password"></div><button
+          class="btn btn-primary btn-full">Create Account</button>
+      </div>
+    </div>
+  </div>
+  <div class="social-sidebar"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+        class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i
+        class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+
+  <main>
+    <section class="section" style="padding-top:30px;">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb mb-4" style="justify-content:flex-start;">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="brand-products.html">Shop</a><span>/</span>
+          <a href="brand-products.html?cat=men">Men's</a><span>/</span>
+          <span>Classic Formal Shirt</span>
+        </div>
+
+        <!-- Product Detail Grid -->
+        <div class="product-detail-grid">
+
+          <!-- Gallery -->
+          <div class="product-gallery reveal">
+            <div class="gallery-thumbs">
+              <div class="gallery-thumb active"
+                data-src="https://images.unsplash.com/photo-1594938298603-f8d9d14d7834?w=700&q=80">
+                <img src="https://images.unsplash.com/photo-1594938298603-f8d9d14d7834?w=100&q=60" alt="View 1">
+              </div>
+              <div class="gallery-thumb"
+                data-src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700&q=80">
+                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=100&q=60" alt="View 2">
+              </div>
+              <div class="gallery-thumb"
+                data-src="https://images.unsplash.com/photo-1603251578711-3290ca1a0187?w=700&q=80">
+                <img src="https://images.unsplash.com/photo-1603251578711-3290ca1a0187?w=100&q=60" alt="View 3">
+              </div>
+              <div class="gallery-thumb"
+                data-src="https://images.unsplash.com/photo-1610652492500-ded49ceeb378?w=700&q=80">
+                <img src="https://images.unsplash.com/photo-1610652492500-ded49ceeb378?w=100&q=60" alt="View 4">
+              </div>
+            </div>
+            <div class="gallery-main">
+              <img id="gallery-main-img" src="https://images.unsplash.com/photo-1594938298603-f8d9d14d7834?w=700&q=80"
+                alt="Van Heusen Classic Formal Shirt">
+            </div>
+          </div>
+
+          <!-- Product Info -->
+          <div class="detail-info reveal reveal-delay-2">
+            <div class="product-brand" style="font-size:0.8rem;">Van Heusen</div>
+            <h1>Classic Formal Shirt</h1>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="detail-price">$40 <span class="detail-price-original">$55</span></span>
+              <span class="badge badge-sale">Save $15</span>
+            </div>
+            <div class="detail-rating">
+              <span class="stars" style="font-size:0.9rem;">★★★★★</span>
+              <span style="font-size:0.85rem;font-weight:600;">4.8</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">(128 reviews)</span>
+              <span style="font-size:0.8rem;color:var(--accent-dark);font-weight:600;"><i
+                  class="fas fa-check-circle"></i> In Stock</span>
+            </div>
+
+            <hr class="detail-divider">
+
+            <!-- Category & Gender -->
+            <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+              <span
+                style="background:var(--bg-alt);border:1.5px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;"><i
+                  class="fas fa-male" style="color:var(--accent);margin-right:6px;"></i>Men's Wear</span>
+              <span
+                style="background:var(--bg-alt);border:1.5px solid var(--border);padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;"><i
+                  class="fas fa-briefcase" style="color:var(--accent);margin-right:6px;"></i>Formal</span>
+              <span
+                style="background:var(--accent-light);border:1.5px solid var(--accent);padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-dark);"><i
+                  class="fas fa-leaf" style="margin-right:6px;"></i>Pure Cotton</span>
+            </div>
+
+            <!-- Colour Selection -->
+            <div style="margin-bottom:20px;">
+              <p
+                style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">
+                Colour — <span
+                  style="color:var(--text);font-weight:400;text-transform:none;letter-spacing:0;">White</span></p>
+              <div class="color-options">
+                <div class="color-dot active" style="background:#ffffff;box-shadow:0 0 0 2px var(--border);"
+                  title="White"></div>
+                <div class="color-dot" style="background:#bfcde0;" title="Light Blue"></div>
+                <div class="color-dot" style="background:#c8a97e;" title="Beige"></div>
+                <div class="color-dot" style="background:#4a4a5a;" title="Slate Grey"></div>
+                <div class="color-dot" style="background:#1a1208;" title="Navy"></div>
+              </div>
+            </div>
+
+            <!-- Size Selection -->
+            <div style="margin-bottom:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <p
+                  style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin:0;">
+                  Select Size</p>
+                <button style="font-size:0.75rem;color:var(--accent);background:none;border:none;cursor:pointer;"><i
+                    class="fas fa-ruler"></i> Size Guide</button>
+              </div>
+              <div class="size-options">
+                <button class="size-btn disabled" title="Out of Stock">XS</button>
+                <button class="size-btn active">S</button>
+                <button class="size-btn">M</button>
+                <button class="size-btn">L</button>
+                <button class="size-btn">XL</button>
+                <button class="size-btn">XXL</button>
+              </div>
+              <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;"><i class="fas fa-info-circle"
+                  style="color:var(--accent);"></i> XS currently out of stock. Model wears size M.</p>
+            </div>
+
+            <!-- Quantity -->
+            <div style="margin-bottom:20px;">
+              <p
+                style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">
+                Quantity</p>
+              <div class="qty-selector">
+                <button class="qty-btn" data-action="minus"><i class="fas fa-minus"></i></button>
+                <div class="qty-val" id="qty-val">1</div>
+                <button class="qty-btn" data-action="plus"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="detail-actions">
+              <button class="btn btn-primary" style="flex:1;"
+                onclick="addToCart('Classic Formal Shirt','40','Van Heusen','https://images.unsplash.com/photo-1594938298603-f8d9d14d7834?w=200&q=60')">
+                <i class="fas fa-bag-shopping"></i> Add to Bag
+              </button>
+              <button class="btn btn-outline" style="width:50px;" title="Add to Wishlist"
+                onclick="showToast('<i class=\'fas fa-heart\'></i> Added to wishlist!')">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="btn btn-outline" style="width:50px;" title="Share"
+                onclick="showToast('<i class=\'fas fa-share\'></i> Link copied!')">
+                <i class="fas fa-share-nodes"></i>
+              </button>
+            </div>
+
+            <!-- Key Features quick list -->
+            <div style="background:var(--bg-alt);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px;">
+              <p
+                style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">
+                Key Features</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>100% Pure Cotton</div>
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>Wrinkle-Free Finish</div>
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>Anti-Shrink Technology</div>
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>Breathable Fabric</div>
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>Easy Iron</div>
+                <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;"><i class="fas fa-check"
+                    style="color:var(--accent);font-size:0.7rem;"></i>Regular Fit</div>
+              </div>
+            </div>
+
+            <!-- Trust badges -->
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--text-muted);">
+                <i class="fas fa-shield-halved" style="color:var(--accent);"></i> Authentic Product
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--text-muted);">
+                <i class="fas fa-truck-fast" style="color:var(--accent);"></i> Fast Shipping
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--text-muted);">
+                <i class="fas fa-rotate-left" style="color:var(--accent);"></i> 30-Day Returns
+              </div>
+            </div>
+          </div>
+        </div><!-- /product-detail-grid -->
+
+        <!-- Product Tabs -->
+        <div class="product-tabs reveal" style="margin-top:60px;">
+          <div class="tab-nav">
+            <button class="active" data-tab="tab-desc">Description</button>
+            <button data-tab="tab-specs">Specifications</button>
+            <button data-tab="tab-care">Care Guide</button>
+            <button data-tab="tab-reviews">Reviews (128)</button>
+            <button data-tab="tab-download">Download</button>
+          </div>
+
+          <div class="tab-content active" id="tab-desc">
+            <p>The Van Heusen Classic Formal Shirt is a wardrobe essential for the modern professional. Crafted from
+              100% pure cotton, this shirt offers unmatched breathability and comfort throughout a long workday.</p>
+            <p>The wrinkle-free finish means you always look sharp, whether you're heading to a board meeting or a
+              business dinner. The regular fit silhouette complements a wide range of body types and pairs effortlessly
+              with formal trousers, chinos, or even tailored jeans.</p>
+            <p>Available in a curated palette of classic colours — white, light blue, beige, slate grey, and navy — this
+              shirt is designed to be versatile enough for both formal occasions and smart-casual settings.</p>
+            <p>Van Heusen's proprietary anti-shrink technology ensures the shirt retains its shape and size wash after
+              wash, making it a long-term investment in your wardrobe.</p>
+          </div>
+
+          <div class="tab-content" id="tab-specs">
+            <table class="spec-table">
+              <tr>
+                <td>Brand</td>
+                <td>Van Heusen</td>
+              </tr>
+              <tr>
+                <td>Category</td>
+                <td>Men's Formal Wear</td>
+              </tr>
+              <tr>
+                <td>Fabric</td>
+                <td>100% Pure Cotton</td>
+              </tr>
+              <tr>
+                <td>Fit Type</td>
+                <td>Regular Fit</td>
+              </tr>
+              <tr>
+                <td>Collar Type</td>
+                <td>Spread Collar</td>
+              </tr>
+              <tr>
+                <td>Sleeve Type</td>
+                <td>Full Sleeves</td>
+              </tr>
+              <tr>
+                <td>Pattern</td>
+                <td>Solid</td>
+              </tr>
+              <tr>
+                <td>Available Sizes</td>
+                <td>S, M, L, XL, XXL</td>
+              </tr>
+              <tr>
+                <td>Available Colours</td>
+                <td>White, Light Blue, Beige, Slate Grey, Navy</td>
+              </tr>
+              <tr>
+                <td>Country of Origin</td>
+                <td>India</td>
+              </tr>
+              <tr>
+                <td>SKU</td>
+                <td>VH-CF-2025-001</td>
+              </tr>
+              <tr>
+                <td>Weight</td>
+                <td>220 gsm</td>
+              </tr>
+              <tr>
+                <td>Warranty</td>
+                <td>6 months manufacturer warranty</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="tab-content" id="tab-care">
+            <p>To maintain the quality and longevity of your Van Heusen Classic Formal Shirt, please follow these care
+              instructions:</p>
+            <table class="spec-table">
+              <tr>
+                <td><i class="fas fa-water" style="color:var(--accent);"></i> Washing</td>
+                <td>Machine wash at 30°C (Cold Wash). Do not use bleach.</td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-wind" style="color:var(--accent);"></i> Drying</td>
+                <td>Tumble dry on low heat or lay flat to dry. Avoid direct sunlight.</td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-iron" style="color:var(--accent);"></i> Ironing</td>
+                <td>Iron on medium heat (cotton setting). Steam ironing recommended.</td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-hand-sparkles" style="color:var(--accent);"></i> Dry Cleaning</td>
+                <td>Dry cleaning is safe but not required.</td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-box" style="color:var(--accent);"></i> Storage</td>
+                <td>Store on a hanger in a cool, dry place. Avoid prolonged folding.</td>
+              </tr>
+            </table>
+            <p style="margin-top:16px;"><strong>Pro Tip:</strong> Remove the shirt from the dryer while slightly damp
+              and hang immediately to prevent wrinkles. The wrinkle-free finish makes ironing minimal.</p>
+          </div>
+
+          <div class="tab-content" id="tab-reviews">
+            <div style="display:flex;gap:40px;align-items:center;margin-bottom:32px;flex-wrap:wrap;">
+              <div style="text-align:center;">
+                <div style="font-family:var(--font-hero);font-size:4rem;line-height:1;color:var(--text);">4.8</div>
+                <div class="stars" style="font-size:1.1rem;">★★★★★</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">128 reviews</div>
+              </div>
+              <div style="flex:1;min-width:200px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span
+                    style="font-size:0.78rem;width:16px;">5★</span>
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div style="width:78%;height:100%;background:var(--accent);border-radius:4px;"></div>
+                  </div><span style="font-size:0.75rem;color:var(--text-muted);">78%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span
+                    style="font-size:0.78rem;width:16px;">4★</span>
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div style="width:14%;height:100%;background:var(--accent);border-radius:4px;"></div>
+                  </div><span style="font-size:0.75rem;color:var(--text-muted);">14%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span
+                    style="font-size:0.78rem;width:16px;">3★</span>
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div style="width:5%;height:100%;background:var(--accent);border-radius:4px;"></div>
+                  </div><span style="font-size:0.75rem;color:var(--text-muted);">5%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span
+                    style="font-size:0.78rem;width:16px;">2★</span>
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div style="width:2%;height:100%;background:var(--accent);border-radius:4px;"></div>
+                  </div><span style="font-size:0.75rem;color:var(--text-muted);">2%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;"><span
+                    style="font-size:0.78rem;width:16px;">1★</span>
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div style="width:1%;height:100%;background:var(--accent);border-radius:4px;"></div>
+                  </div><span style="font-size:0.75rem;color:var(--text-muted);">1%</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonials-grid">
+              <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Bought the white one for my interview and got the job! The quality is
+                  outstanding — super crisp, stays wrinkle-free all day."</p>
+                <div class="testimonial-author"><img src="https://i.pravatar.cc/40?img=15" alt="Rahul S."
+                    class="testimonial-avatar">
+                  <div>
+                    <div class="testimonial-name">Rahul S.</div>
+                    <div class="testimonial-role">Verified Buyer · Size M</div>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Ordered three colours at once. Fits perfectly, looks premium and feels
+                  incredibly comfortable even after 8 hours at the office."</p>
+                <div class="testimonial-author"><img src="https://i.pravatar.cc/40?img=22" alt="Arjun P."
+                    class="testimonial-avatar">
+                  <div>
+                    <div class="testimonial-name">Arjun P.</div>
+                    <div class="testimonial-role">Verified Buyer · Size L</div>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">"Great fabric quality and easy to maintain. The light blue looks fantastic
+                  with grey trousers. Delivery was quick too!"</p>
+                <div class="testimonial-author"><img src="https://i.pravatar.cc/40?img=33" alt="Vikram M."
+                    class="testimonial-avatar">
+                  <div>
+                    <div class="testimonial-name">Vikram M.</div>
+                    <div class="testimonial-role">Verified Buyer · Size XL</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-download">
+            <p>Download the complete product specification document for the Van Heusen Classic Formal Shirt. This
+              document includes full fabric composition, sizing chart, care instructions, and warranty details.</p>
+            <div
+              style="background:var(--bg-alt);border-radius:var(--radius-lg);padding:24px;border:1.5px solid var(--border);margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <div
+                style="width:52px;height:60px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fas fa-file-word" style="color:#2b579a;font-size:1.6rem;"></i>
+              </div>
+              <div style="flex:1;">
+                <p style="font-weight:700;font-size:0.9rem;margin:0 0 4px;">vanheusen_formal_shirt.docx</p>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin:0;">Product Specification Document · 42 KB ·
+                  Updated Jan 2025</p>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <a href="docs/vanheusen_formal_shirt.docx" class="download-btn" download>
+                  <i class="fas fa-download"></i> Download
+                </a>
+                <button class="btn btn-outline btn-sm"
+                  onclick="showToast('<i class=\'fas fa-eye\'></i> Opening document preview...')">
+                  <i class="fas fa-eye"></i> View
+                </button>
+              </div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:16px;"><i class="fas fa-info-circle"
+                style="color:var(--accent);"></i> The document requires Microsoft Word or Google Docs to view. All
+              product details in the document are guaranteed accurate as of the last update date.</p>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <div style="margin-top:70px;" class="reveal">
+          <div class="section-tag" style="margin-bottom:8px;">You May Also Like</div>
+          <h2 class="section-title">Related <em>Products</em></h2>
+          <div class="product-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+            <div class="product-card">
+              <div class="product-img"><img
+                  src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=75" alt="Allen Solly Shirt"
+                  loading="lazy">
+                <div class="product-actions"><button class="product-action-btn btn-cart-quick"
+                    onclick="addToCart('Linen Formal Shirt','38','Allen Solly','https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=200')"><i
+                      class="fas fa-bag-shopping"></i> Add</button><button class="product-action-btn btn-wishlist"><i
+                      class="fas fa-heart"></i></button></div>
+              </div>
+              <div class="product-info">
+                <div class="product-brand">Allen Solly</div>
+                <div class="product-name">Linen Formal Shirt</div>
+                <div class="product-price"><span class="price-current">$38</span></div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(84)</span></div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-img"><img
+                  src="https://images.unsplash.com/photo-1603251578711-3290ca1a0187?w=400&q=75" alt="Zara Slim Shirt"
+                  loading="lazy">
+                <div class="product-actions"><button class="product-action-btn btn-cart-quick"
+                    onclick="addToCart('Slim Fit Shirt','45','Zara','https://images.unsplash.com/photo-1603251578711-3290ca1a0187?w=200')"><i
+                      class="fas fa-bag-shopping"></i> Add</button><button class="product-action-btn btn-wishlist"><i
+                      class="fas fa-heart"></i></button></div>
+              </div>
+              <div class="product-info">
+                <div class="product-brand">Zara</div>
+                <div class="product-name">Slim Fit Shirt</div>
+                <div class="product-price"><span class="price-current">$45</span></div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(62)</span></div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-img"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=75"
+                  alt="Levi's Jeans" loading="lazy">
+                <div class="product-actions"><button class="product-action-btn btn-cart-quick"
+                    onclick="addToCart('Slim Fit Jeans 511','65','Levi\'s','https://images.unsplash.com/photo-1542272604-787c3835535d?w=200')"><i
+                      class="fas fa-bag-shopping"></i> Add</button><button class="product-action-btn btn-wishlist"><i
+                      class="fas fa-heart"></i></button></div>
+              </div>
+              <div class="product-info">
+                <div class="product-brand">Levi's</div>
+                <div class="product-name">Slim Fit Jeans 511</div>
+                <div class="product-price"><span class="price-current">$65</span></div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-img"><img
+                  src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=75" alt="Adidas Tee"
+                  loading="lazy">
+                <div class="product-actions"><button class="product-action-btn btn-cart-quick"
+                    onclick="addToCart('Classic Trefoil Tee','35','Adidas','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200')"><i
+                      class="fas fa-bag-shopping"></i> Add</button><button class="product-action-btn btn-wishlist"><i
+                      class="fas fa-heart"></i></button></div>
+              </div>
+              <div class="product-info">
+                <div class="product-brand">Adidas</div>
+                <div class="product-name">Classic Trefoil Tee</div>
+                <div class="product-price"><span class="price-current">$35</span></div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(195)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+          <p>Premium fashion for the modern individual.</p>
+          <div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+                class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="brand-products.html?cat=men">Men's</a></li>
+            <li><a href="brand-products.html?cat=women">Women's</a></li>
+            <li><a href="brand-products.html?cat=ethnic">Ethnic</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <ul>
+            <li><a href="brand-products.html?brand=vanheusen">Van Heusen</a></li>
+            <li><a href="brand-products.html?brand=nike">Nike</a></li>
+            <li><a href="brand-products.html?brand=zara">Zara</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Store</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2025 Gracious Garments.</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <button id="chat-toggle"><i class="fas fa-comment-dots"></i></button>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>fetch('chatbot.html').then(r => r.text()).then(html => { const t = document.createElement('div'); t.innerHTML = html; t.querySelectorAll('script').forEach(s => { const ns = document.createElement('script'); if (s.src) ns.src = s.src; else ns.textContent = s.textContent; document.body.appendChild(ns); }); });</script>
+</body>
+
+</html>

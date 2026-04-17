@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Location | Gracious Garments</title>
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-logo">Gracious Garments<span>.</span></div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+  <div class="announcement-bar"><i class="fas fa-truck"></i> Free shipping on orders above $50 · Use code
+    <strong>GRACIOUS20</strong> for 20% off<button class="close-ann"><i class="fas fa-times"></i></button></div>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+      <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown"><a href="about.html"><i class="fas fa-building"></i> Our Story</a><a
+              href="about.html#values"><i class="fas fa-heart"></i> Our Values</a></div>
+        </li>
+        <li class="nav-item"><a href="brands.html" class="nav-link">Brands <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?brand=vanheusen"><i class="fas fa-tag"></i> Van
+              Heusen</a><a href="brand-products.html?brand=levis"><i class="fas fa-tag"></i> Levi's</a><a
+              href="brand-products.html?brand=nike"><i class="fas fa-tag"></i> Nike</a><a
+              href="brand-products.html?brand=adidas"><i class="fas fa-tag"></i> Adidas</a><a
+              href="brand-products.html?brand=zara"><i class="fas fa-tag"></i> Zara</a><a
+              href="brand-products.html?brand=allensolly"><i class="fas fa-tag"></i> Allen Solly</a></div>
+        </li>
+        <li class="nav-item"><a href="brand-products.html" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown wide"><a href="brand-products.html?cat=men"><i class="fas fa-male"></i> Men's</a><a
+              href="brand-products.html?cat=women"><i class="fas fa-female"></i> Women's</a><a
+              href="brand-products.html?cat=ethnic"><i class="fas fa-om"></i> Ethnic</a><a
+              href="brand-products.html?cat=sport"><i class="fas fa-running"></i> Sport</a></div>
+        </li>
+        <li class="nav-item"><a href="compare.html" class="nav-link">Compare</a></li>
+        <li class="nav-item"><a href="location.html" class="nav-link active">Store <i
+              class="fas fa-chevron-down"></i></a>
+          <div class="nav-dropdown"><a href="location.html"><i class="fas fa-map-marker-alt"></i> Find Us</a><a
+              href="location.html#hours"><i class="fas fa-clock"></i> Opening Hours</a><a href="contact.html"><i
+                class="fas fa-phone"></i> Contact</a></div>
+        </li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="search-toggle"><i class="fas fa-search"></i></button>
+        <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="nav-icon-btn" id="login-toggle"><i class="fas fa-user"></i></button>
+        <button class="nav-icon-btn" id="cart-toggle" style="position:relative;"><i
+            class="fas fa-bag-shopping"></i><span class="cart-badge" id="cart-badge"
+            style="display:none;"></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav"><span class="mobile-nav-close" id="mobile-nav-close"><i
+        class="fas fa-times"></i></span><a href="index.html">Home</a><a href="about.html">About</a><a
+      href="brands.html">Brands</a><a href="brand-products.html">Shop</a><a href="compare.html">Compare</a><a
+      href="location.html">Store Location</a><a href="contact.html">Contact</a></div>
+  <div class="search-bar-wrap" id="search-bar-wrap">
+    <div class="search-input-group"><button id="search-close"><i class="fas fa-times"></i></button><input type="text"
+        id="search-input" placeholder="Search..."><button><i class="fas fa-search"></i></button></div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3><button id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div><a href="#"
+        class="btn btn-primary btn-full">Checkout</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box"><button class="modal-close" id="login-modal-close"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+      <div class="tabs-login"><button class="tab-btn active" data-tab="login">Sign In</button><button class="tab-btn"
+          data-tab="register">Register</button></div>
+      <div class="tab-panel active" id="tab-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div><button
+          class="btn btn-primary btn-full">Sign In</button>
+      </div>
+      <div class="tab-panel" id="tab-register">
+        <div class="form-group"><label>Full Name</label><input type="text"></div>
+        <div class="form-group"><label>Email</label><input type="email"></div>
+        <div class="form-group"><label>Password</label><input type="password"></div><button
+          class="btn btn-primary btn-full">Create Account</button>
+      </div>
+    </div>
+  </div>
+  <div class="social-sidebar"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+        class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i
+        class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Store Location</span></div>
+        <div class="section-tag">Visit Us</div>
+        <h1 class="section-title">Find Our <em>Store</em></h1>
+        <p class="section-subtitle mx-auto">Step into the world of Gracious Garments. Experience fashion in person — our
+          friendly staff are ready to help.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="location-grid">
+
+          <!-- Info Card -->
+          <div class="reveal">
+            <div class="location-info-card">
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:6px;">Gracious Garments</h3>
+              <p style="color:var(--text-muted);font-size:0.83rem;margin-bottom:28px;">Flagship Store · Est. 2013</p>
+
+              <div class="location-detail">
+                <div class="location-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <h5>Address</h5>
+                  <p>Area 37/D House No.750, Landhi No.1<br>karachi, Pakistan</p>
+                  <a href="https://www.google.com/maps/@24.8442421,67.1999954,16z?entry=ttu&g_ep=EgoyMDI2MDQwNS4wIKXMDSoASAFQAw%3D%3D" target="_blank"
+                    style="color:var(--accent);font-size:0.8rem;display:inline-flex;align-items:center;gap:6px;margin-top:6px;"><i
+                      class="fas fa-directions"></i> Get Directions</a>
+                </div>
+              </div>
+
+              <div class="location-detail">
+                <div class="location-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <h5>Phone</h5>
+                  <a href="tel:+15551234567" style="color:var(--text);">+92-343-2470294</a><br>
+                  <a href="tel:+15559876543" style="color:var(--text-muted);font-size:0.85rem;">+92-308-1281826</a>
+                </div>
+              </div>
+
+              <div class="location-detail">
+                <div class="location-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <h5>Email</h5>
+                  <a href="mailto:info@graciousgarments.com"
+                    style="color:var(--text);">info@graciousgarments.com</a><br>
+                  <a href="mailto:support@graciousgarments.com"
+                    style="color:var(--text-muted);font-size:0.85rem;">support@graciousgarments.com</a>
+                </div>
+              </div>
+
+              <div class="location-detail" id="hours">
+                <div class="location-icon"><i class="fas fa-clock"></i></div>
+                <div style="flex:1;">
+                  <h5>Opening Hours</h5>
+                  <div class="hours-list">
+                    <div class="hours-row"><span class="day">Monday</span><span class="time">10:00 AM – 9:00 PM</span>
+                    </div>
+                    <div class="hours-row"><span class="day">Tuesday</span><span class="time">10:00 AM – 9:00 PM</span>
+                    </div>
+                    <div class="hours-row"><span class="day">Wednesday</span><span class="time">10:00 AM – 9:00
+                        PM</span></div>
+                    <div class="hours-row today"><span class="day">Thursday  Today</span><span class="time">10:00 AM –
+                        9:00 PM</span></div>
+                    <div class="hours-row"><span class="day">Friday</span><span class="time">10:00 AM – 10:00 PM</span>
+                    </div>
+                    <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 10:00 PM</span>
+                    </div>
+                    <div class="hours-row"><span class="day">Sunday</span><span class="time">11:00 AM – 7:00 PM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="location-detail">
+                <div class="location-icon"><i class="fas fa-parking"></i></div>
+                <div>
+                  <h5>Parking</h5>
+                  <p>Free parking available near American Language Center.Accessible parking near main entrance.</p>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border);">
+                <p
+                  style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">
+                  Follow Us</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-instagram"></i> Instagram</a>
+                  <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-facebook-f"></i> Facebook</a>
+                  <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nearby Info -->
+            <div
+              style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-top:20px;">
+              <h4 style="font-family:var(--font-display);font-size:1rem;margin-bottom:16px;">Nearby Landmarks</h4>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;gap:10px;align-items:center;font-size:0.84rem;">
+                  <i class="fas fa-train" style="color:var(--accent);width:18px;text-align:center;"></i>
+                  <span><strong>Style City Metro Station</strong> — 3 min walk</span>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:0.84rem;">
+                  <i class="fas fa-utensils" style="color:var(--accent);width:18px;text-align:center;"></i>
+                  <span><strong>Fashion Mall Food Court</strong> — Same building</span>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:0.84rem;">
+                  <i class="fas fa-hospital" style="color:var(--accent);width:18px;text-align:center;"></i>
+                  <span><strong>City General Hospital</strong> — 5 min drive</span>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:0.84rem;">
+                  <i class="fas fa-plane" style="color:var(--accent);width:18px;text-align:center;"></i>
+                  <span><strong>Style City Airport</strong> — 20 min drive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="reveal reveal-delay-2">
+            <div class="map-embed" style="aspect-ratio:unset;height:460px;margin-bottom:20px;">
+              <!-- Embedded Google Map (uses OpenStreetMap as fallback, no API key needed) -->
+              <iframe
+                 src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7241.147755511954!2d67.19999535840708!3d24.84424214099891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1775599432673!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                style="width:100%;height:100%;border:none;" allowfullscreen loading="lazy"
+                title="Gracious Garments Store Location">
+              </iframe>
+            </div>
+
+            <!-- Store Photos -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+              <div style="border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;">
+                <img src="images/Banner-3.png" alt="Store interior"
+                  style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+              </div>
+              <div style="border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;">
+                <img src="images/Banner-2.png" alt="Store exterior"
+                  style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+              </div>
+            </div>
+
+            <!-- Virtual Tour CTA -->
+            <div
+              style="background:linear-gradient(135deg,var(--text),#3a2e1e);border-radius:var(--radius-lg);padding:32px;color:#f0e8da;text-align:center;">
+              <i class="fas fa-vr-cardboard"
+                style="font-size:2rem;color:var(--accent);margin-bottom:14px;display:block;"></i>
+              <h4 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:8px;">Can't Visit In Person?
+              </h4>
+              <p style="opacity:0.75;font-size:0.85rem;margin-bottom:20px;">Browse our entire collection online or book
+                a virtual styling session with our fashion experts.</p>
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <a href="brand-products.html" class="btn btn-accent btn-sm">Shop Online</a>
+                <a href="contact.html" class="btn btn-sm"
+                  style="background:rgba(255,255,255,0.12);color:#f0e8da;border:1.5px solid rgba(255,255,255,0.2);">Book
+                  Session</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Transport Options -->
+        <div style="margin-top:60px;" class="reveal">
+          <div class="text-center mb-4">
+            <div class="section-tag" style="justify-content:center;">Getting Here</div>
+            <h2 class="section-title">How to <em>Reach Us</em></h2>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-train"></i></div>
+              <h4>By Metro</h4>
+              <p>Take the Blue Line to Style City Central. Exit Gate 3 and walk 300m towards Fashion Street.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-bus"></i></div>
+              <h4>By Bus</h4>
+              <p>Bus routes 12, 15, 22 and 48 stop directly outside Fashion Mall. Alight at Fashion Street stop.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-car"></i></div>
+              <h4>By Car</h4>
+              <p>Enter from Fashion Boulevard. Free parking in Mall Basement P1 and P2. Valid for 4 hours.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-bicycle"></i></div>
+              <h4>By Cycle/Walk</h4>
+              <p>Cycle racks available at the main entrance. We're a 10-minute walk from Style City Park.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo">Gracious<br>Garments<span>.</span></a>
+          <p>Premium fashion for the modern individual.</p>
+          <div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+                class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="brand-products.html?cat=men">Men's</a></li>
+            <li><a href="brand-products.html?cat=women">Women's</a></li>
+            <li><a href="brand-products.html?cat=ethnic">Ethnic</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <ul>
+            <li><a href="brand-products.html?brand=vanheusen">Van Heusen</a></li>
+            <li><a href="brand-products.html?brand=nike">Nike</a></li>
+            <li><a href="brand-products.html?brand=zara">Zara</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Store</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2025 Gracious Garments.</span></div>
+    </div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <button id="chat-toggle"><i class="fas fa-comment-dots"></i></button>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Highlight today's row
+    const day = new Date().getDay(); // 0=Sun, 1=Mon...
+    const rows = document.querySelectorAll('.hours-row');
+    rows.forEach(r => r.classList.remove('today'));
+    if (rows[day === 0 ? 6 : day - 1]) {
+      const r = rows[day === 0 ? 6 : day - 1];
+      r.classList.add('today');
+      r.querySelector('.day').textContent += '  Today';
+    }
+  </script>
+
+   <!-- Chat Bot -->
+<iframe id="chatbot-iframe" src="chatbot.html" style="position:fixed; bottom:90px; right:24px; width:360px; max-width:calc(100vw - 32px); height:520px; border:none; border-radius:20px; z-index:9999; display:none; box-shadow:0 24px 60px rgba(0,0,0,0.18);"></iframe>
+<script>
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatIframe = document.getElementById('chatbot-iframe');
+  
+  if (chatToggle && chatIframe) {
+    chatToggle.addEventListener('click', function() {
+      if (chatIframe.style.display === 'none' || chatIframe.style.display === '') {
+        chatIframe.style.display = 'block';
+      } else {
+        chatIframe.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+
+</html>
